@@ -1,0 +1,1159 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario de Física PAES: Óptica, Mecánica, Ciencias de la Tierra y Electricidad</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: {
+          fontCache: 'global'
+        },
+        chtml: {
+          displayAlign: 'left'
+        }
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5; --primary-dark: #4338ca; --primary-light: #eef2ff;
+            --secondary-color: #64748b; --success-color: #10b981; --success-light: #ecfdf5;
+            --danger-color: #ef4444; --danger-light: #fef2f2; --warning-color: #f59e0b;
+            --light-bg: #f1f5f9; --border-color: #cbd5e1; --text-color: #1e293b;
+            --white: #ffffff; --progress-color-start: #4f46e5; --progress-color-end: #10b981;
+        }
+        @keyframes moveGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        body {
+            font-family: 'Inter', sans-serif; display: flex; justify-content: center;
+            align-items: flex-start; min-height: 100vh;
+            background: linear-gradient(-45deg, #6d28d9, #4f46e5, #d946ef, #10b981);
+            background-size: 400% 400%; animation: moveGradient 20s ease infinite;
+            margin: 0; padding: 2em 1em;
+        }
+        .main-wrapper { width: 100%; max-width: 900px; position: relative; }
+        .card { background: var(--white); padding: 2.5em; border-radius: 16px; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15); animation: fadeIn 0.5s ease-out; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDownFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #category-selection-screen h2 { font-size: 2em; color: var(--primary-color); text-align: center; margin-top: 0; margin-bottom: 0.5em; }
+        #category-selection-screen .subtitle { text-align: center; color: var(--secondary-color); margin-bottom: 2em; font-size: 1.1em; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        #category-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; margin-bottom: 2.5em; }
+        .category-item { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5em; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .category-item:hover:not(.completed) { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(79,70,229,0.1); border-color: var(--primary-color); }
+        .category-item h3 { margin: 0 0 0.5em 0; color: var(--primary-dark); font-size: 1.25em; }
+        .category-item p { margin: 0; color: var(--secondary-color); font-size: 0.95em; line-height: 1.5; }
+        .category-item.completed { border-color: var(--success-color); background-color: var(--success-light); cursor: default; }
+        .category-item.completed:hover { transform: none; box-shadow: none; }
+        .category-item.completed::before { content: '✔'; font-weight: bold; position: absolute; top: 1em; right: 1.2em; color: var(--success-color); font-size: 1.5em; }
+        .category-item .progress-info { margin-top: 1em; font-weight: bold; color: var(--success-color); }
+        #overall-progress-container { margin-top: 2em; text-align: center; border-top: 1px solid var(--border-color); padding-top: 2em;}
+        #overall-progress-container h3 { margin: 0 0 0.5em 0; color: var(--text-color); }
+        #overall-score { font-size: 1.2em; color: var(--secondary-color); }
+        #show-final-results-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--success-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; margin-top: 1em; }
+        #show-final-results-btn:hover { background-color: #059669; }
+
+        /* --- New Summary Card Styles --- */
+        #summary-container h2 { font-size: 1.8em; margin-top: 0; margin-bottom: 0.2em; color: var(--primary-color); }
+        #summary-container .subtitle { color: var(--secondary-color); margin-top: 0; margin-bottom: 2em; }
+        .summary-section { margin-bottom: 2.5em; }
+        .summary-section h3 { font-size: 1.2em; font-weight: 700; color: var(--text-color); margin-bottom: 1em; padding-bottom: 0.5em; border-bottom: 2px solid var(--primary-light); display: flex; align-items: center; gap: 0.75em; }
+        .summary-key-concepts { line-height: 1.7; color: #374151; }
+        .summary-key-concepts p, .summary-key-concepts ul, .summary-key-concepts ol { margin-bottom: 1em; }
+        .summary-key-concepts ul, .summary-key-concepts ol { padding-left: 20px; }
+        .summary-key-concepts strong { color: var(--primary-dark); }
+        .summary-key-concepts mjx-container[display="true"] { background-color: rgba(79, 70, 229, 0.05); padding: 1em; border-radius: 8px; margin: 1em 0; }
+        .summary-tips-list { list-style: none; padding: 0; }
+        .summary-tips-list li { display: flex; align-items: flex-start; gap: 1em; margin-bottom: 1em; background-color: var(--primary-light); padding: 1em; border-radius: 8px; }
+        .summary-tips-list li::before { content: '💡'; font-size: 1.2em; line-height: 1.5; }
+        #summary-continue-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: block; width: 100%; }
+        #summary-continue-btn:hover { background-color: var(--primary-dark); transform: scale(1.02); }
+
+        /* --- Main Quiz & Final Screen Styles --- */
+        #quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; }
+        #problem-header { color: var(--text-color); font-weight: 600; font-size: 1.1em; }
+        #score-counter { color: var(--success-color); font-weight: 600; font-size: 1em; background-color: var(--success-light); padding: 5px 10px; border-radius: 8px; }
+        #progress-container { width: 100%; background-color: #e2e8f0; border-radius: 10px; margin-bottom: 1.5em; height: 12px; overflow: hidden; }
+        #progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--progress-color-start), var(--progress-color-end)); border-radius: 10px; transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        #question-container { font-size: 1.15em; line-height: 1.7; margin: 1em 0; color: var(--text-color); text-align: justify; }
+        #question-container table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        #question-container th, #question-container td { border: 1px solid var(--border-color); padding: 12px; text-align: center; }
+        #question-container th { background-color: var(--light-bg); font-weight: 600; }
+        #graph-container, .option-graph-canvas-container { width: 100%; max-width: 450px; margin: 1.5em auto; border-radius: 8px; overflow: hidden; }
+        #graph-container svg, #graph-container img, .option-graph-canvas-container svg, .option-graph-canvas-container img {max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);}
+        #options-container { margin-top: 1.5em; display: flex; flex-direction: column; gap: 0.75em; }
+        .option-button { display: flex; align-items: center; gap: 1em; width: 100%; padding: 14px 18px; font-size: 1.05em; text-align: left; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .option-button:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-button .label { font-weight: bold; color: var(--primary-color); }
+        .option-button .value { flex-grow: 1; }
+        .option-button.correct { border-color: var(--success-color); background-color: var(--success-light); }
+        .option-button.correct .label { color: var(--success-color); }
+        .option-button.incorrect { border-color: var(--danger-color); background-color: var(--danger-light); }
+        .option-button.incorrect .label { color: var(--danger-color); }
+        .option-button.disabled { cursor: not-allowed; }
+        .options-grid-with-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        .option-block-graph { padding: 1em; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--white); }
+        .option-block-graph:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-block-graph.correct { border-color: var(--success-color)!important; background-color: var(--success-light); }
+        .option-block-graph.incorrect { border-color: var(--danger-color)!important; background-color: var(--danger-light); }
+        .option-block-graph .label { font-size: 1.2em; font-weight: bold; margin-bottom: 0.5em; color: var(--primary-color); }
+        
+        #hints-container { margin-top: 1.5em; border-top: 1px dashed var(--border-color); padding-top: 1.5em; display: flex; flex-direction: column; gap: 0.5em; }
+        .hint-button { width: 100%; padding: 10px; background-color: var(--primary-light); border: 1px solid var(--primary-color); color: var(--primary-dark); border-radius: 8px; cursor: pointer; transition: background-color 0.2s; font-weight: 500; }
+        .hint-button:hover { background-color: #dbeafe; }
+        .hint-button:disabled { background-color: #e5e7eb; border-color: var(--border-color); color: var(--secondary-color); cursor: not-allowed; }
+        .hint-content { padding: 12px; background-color: #f3f4f6; border-radius: 8px; font-size: 0.95em; color: var(--text-color); animation: fadeIn 0.3s; }
+
+        #feedback-container { margin-top: 1.5em; padding: 1.2em; border-radius: 12px; display: none; animation: slideDownFade 0.4s ease-out; line-height: 1.7; text-align: justify; }
+        #feedback-container.correct { background-color: var(--success-light); border-left: 5px solid var(--success-color); }
+        #feedback-container.incorrect { background-color: var(--danger-light); border-left: 5px solid var(--danger-color); }
+        #feedback-title { display: flex; align-items: center; font-size: 1.2em; font-weight: 700; margin-bottom: 0.5em; }
+        #feedback-title svg { width: 24px; height: 24px; margin-right: 8px; }
+        #feedback-container.correct #feedback-title { color: var(--success-color); }
+        #feedback-container.incorrect #feedback-title { color: var(--danger-color); }
+        #navigation-container { display: flex; justify-content: flex-end; margin-top: 2em; }
+        #next-button, .nav-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+        #next-button { visibility: hidden; opacity: 0; }
+        #next-button.visible { visibility: visible; opacity: 1; }
+        #next-button:hover, .nav-btn:hover { background-color: var(--primary-dark); }
+        #final-screen { text-align: center; animation: fadeIn 0.5s ease-out; }
+        #final-screen h2 { font-size: 2.2em; color: var(--primary-color); font-weight: 700; }
+        #final-screen p { font-size: 1.2em; }
+        .highlight { color: var(--primary-color); font-weight: 700; }
+        @media (max-width: 680px) { .options-grid-with-graphs { grid-template-columns: 1fr; } #category-list { grid-template-columns: 1fr; }}
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="category-selection-screen" class="card">
+            <h2>Cuestionario de Física PAES: Óptica, Mecánica, Ciencias de la Tierra y Electricidad</h2>
+            <p class="subtitle">Selecciona un tema para comenzar. Cada sección se enfoca en una habilidad clave. ¡Completa todas las secciones para demostrar tu maestría!</p>
+            <ul id="category-list"></ul>
+            <div id="overall-progress-container" class="hidden">
+                <h3>Progreso General</h3>
+                <p id="overall-score"></p>
+                <button id="show-final-results-btn" class="nav-btn hidden">Ver Resumen Final</button>
+            </div>
+        </div>
+
+        <div id="quiz-wrapper" class="hidden">
+            <div id="summary-container" class="card hidden">
+                <h2 id="summary-title"></h2>
+                <p class="subtitle">Prepárate para la siguiente sección.</p>
+
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open" style="color: var(--primary-dark);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                      Conceptos Clave y Fórmulas
+                    </h3>
+                    <div id="summary-key-concepts" class="summary-key-concepts"></div>
+                </div>
+                
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap" style="color: var(--warning-color);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Consejos para esta Sección
+                    </h3>
+                    <ul id="summary-tips-list" class="summary-tips-list"></ul>
+                </div>
+                
+                <button id="summary-continue-btn">Comenzar Problemas</button>
+            </div>
+
+            <div id="quiz-container" class="hidden card">
+                <div id="progress-container"><div id="progress-bar"></div></div>
+                <div id="quiz-header-bar">
+                    <div id="problem-header"></div>
+                    <div id="score-counter"></div>
+                </div>
+                <div id="question-container"></div>
+                <div id="graph-container"></div>
+                <div id="options-container"></div>
+                <div id="hints-container"></div>
+                <div id="feedback-container"></div>
+                <div id="navigation-container"><button id="next-button">Siguiente →</button></div>
+            </div>
+
+            <div id="final-screen" class="hidden card">
+                <h2 id="final-title"></h2>
+                <p id="final-message"></p>
+                <p id="final-score" style="font-size: 2.5em; font-weight: bold; margin: 0.5em 0;"></p>
+                <p id="final-percentage" style="font-size: 1.5em;"></p>
+                <button id="back-to-menu-btn" class="nav-btn">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function renderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        setTimeout(() => window.MathJax.typesetPromise(), 0);
+      }
+    }
+
+    function renderDiagram(diagram) {
+        if (!diagram) return '';
+        if (diagram.type === 'raster') {
+            return `<img src="${diagram.src}" alt="Diagrama" style="max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;" />`;
+        }
+        return '';
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const icons = {
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+        };
+        const summaries = {
+  "ai-cat-1762721286838-0": {
+    "title": "A. Habilidad: Diseño e Interpretación Experimental",
+    "key_concepts_html": "<p>Esta sección se enfoca en la capacidad de diseñar experimentos y de interpretar fenómenos ópticos cotidianos y astronómicos. Los conceptos clave incluyen:</p><ul><li><strong>Espejos Planos:</strong> La formación de imágenes virtuales, derechas y del mismo tamaño. La relación fundamental es que la distancia del objeto al espejo (\\(d_o\\)) es igual a la distancia de la imagen al espejo (\\(d_i\\)).</li><li><strong>Óptica Astronómica y Efecto Doppler:</strong> La luz de objetos que se alejan se corre al rojo (disminuye su frecuencia y aumenta su longitud de onda), mientras que la luz de objetos que se acercan se corre al azul. Esto permite determinar la velocidad de recesión de galaxias, un concepto central en la <strong>Ley de Hubble</strong> (\\(v = H_0 d\\)). Es crucial recordar que la velocidad de la luz en el vacío (\\(c\\)) es constante.</li><li><strong>Fenómenos Atmosféricos y Color:</strong> La dispersión de Rayleigh explica por qué el cielo es azul y los atardeceres son rojos. La atmósfera terrestre también refracta la luz, desviándola. El <strong>índice de refracción</strong> (\\(n\\)) del aire varía ligeramente con la longitud de onda (color) de la luz, afectando cómo se dispersa y refracta, lo que explica fenómenos como la 'Luna de sangre' durante un eclipse lunar.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1762721286838-1": {
+    "title": "B. Habilidad: Aplicación de Principios y Conceptos",
+    "key_concepts_html": "<p>Esta sección evalúa la comprensión de los principios fundamentales de la óptica y su aplicación en situaciones específicas. Los temas centrales son:</p><ul><li><strong>Dispersión de la Luz y Prismas:</strong> Cuando la luz blanca atraviesa un prisma, se descompone en sus colores constituyentes (el arcoíris). Esto ocurre porque el <strong>índice de refracción</strong> (\\(n\\)) del material del prisma es ligeramente diferente para cada longitud de onda (o frecuencia) de la luz. La rapidez de la luz en un medio se relaciona con su índice de refracción mediante la fórmula \\(v = c/n\\), donde \\(c\\) es la velocidad de la luz en el vacío. Generalmente, la luz de mayor frecuencia (como el violeta) tiene un mayor índice de refracción y, por lo tanto, una menor rapidez en el medio, desviándose más.</li><li><strong>Formación de Imágenes en Espejos Cóncavos:</strong> Las reglas de formación de imágenes para espejos se idealizan a menudo para objetos puntuales. Cuando un <strong>objeto extenso</strong> se coloca en el foco de un espejo cóncavo (\\(d_o = f\\)), los rayos que emanan de sus puntos no convergen perfectamente para formar una imagen puntual, sino que forman una imagen muy grande y distorsionada \"en el infinito\" (\\(d_i = \\infty\\)). Esto es un resultado de la ecuación de los espejos: \\(\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}\\).</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1762721286838-2": {
+    "title": "C. Habilidad: Interpretación de Datos",
+    "key_concepts_html": "<p>Esta habilidad se centra en analizar datos experimentales para extraer conclusiones válidas en el ámbito de la óptica. Los puntos clave incluyen:</p><ul><li><strong>Espejos Parabólicos y Curvatura:</strong> La capacidad de un espejo (parabólico o esférico) para formar imágenes, así como las características de estas, dependen fundamentalmente de su <strong>distancia focal</strong> (\\(f\\)). La distancia focal está directamente relacionada con la <strong>curvatura</strong> del espejo (para espejos esféricos, \\(f = R/2\\), donde \\(R\\) es el radio de curvatura). Variaciones en la curvatura resultarán en diferencias en la formación de imágenes para la misma posición del objeto.</li><li><strong>Diseño Experimental:</strong> Al interpretar datos de un experimento, es crucial identificar las variables que se manipularon (variables independientes) y las que se midieron (variables dependientes). Las conclusiones deben estar directamente respaldadas por la evidencia presentada en los datos, evitando inferencias que no se puedan verificar con la información dada (como el tamaño o la orientación de la imagen si solo se registra su existencia).</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1762721286838-3": {
+    "title": "A. Habilidad: Aplicación de Principios y Resolución de Problemas",
+    "key_concepts_html": "<p>Esta sección se centra en la aplicación de las leyes de Newton y los principios de la estática y la dinámica para resolver problemas y analizar situaciones de movimiento o reposo. Los conceptos clave incluyen:</p><ul><li><strong>Leyes de Newton:</strong><ol><li><strong>Primera Ley (Inercia):</strong> Un objeto en reposo permanece en reposo y un objeto en movimiento con velocidad constante permanece en movimiento con velocidad constante, a menos que una fuerza neta actúe sobre él. Esto implica que si la velocidad es constante (o cero), la aceleración es \\(a=0\\) y la fuerza neta es \\(\\sum F = 0\\).</li><li><strong>Segunda Ley (\\(F_{\\text{neta}} = ma\\)):</strong> La aceleración de un objeto es directamente proporcional a la fuerza neta que actúa sobre él e inversamente proporcional a su masa. La dirección de la fuerza neta es la misma que la dirección de la aceleración.</li></ol></li><li><strong>Ley de Hooke:</strong> La fuerza restauradora de un resorte ideal es directamente proporcional a su elongación (\\(F_e = kx\\)), donde \\(k\\) es la constante elástica del resorte.</li><li><strong>Fuerzas en Planos Inclinados:</strong> El peso (\\(W = mg\\)) de un objeto en un plano inclinado se descompone en una componente paralela al plano (\\(mg\\sin\\theta\\)) y una perpendicular (\\(mg\\cos\\theta\\)).</li><li><strong>Fuerza de Roce:</strong><ul><li><strong>Roce Estático (\\(f_s\\)):</strong> Se opone al inicio del movimiento y su magnitud es variable, hasta un máximo de \\(f_{s,\\text{max}} = \\mu_s N\\), donde \\(\\mu_s\\) es el coeficiente de roce estático y \\(N\\) es la fuerza normal.</li></ul></li><li><strong>Sistemas de Bloques y Poleas:</strong> En sistemas conectados, la tensión en la cuerda (\\(T\\)) es una fuerza interna que transmite la acción entre los cuerpos. Para que un bloque acelere, la fuerza neta sobre él debe ser distinta de cero y en la dirección de la aceleración.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1762721286838-4": {
+    "title": "B. Habilidad: Interpretación de Gráficos y Datos",
+    "key_concepts_html": "<p>Esta sección se enfoca en la capacidad de analizar gráficos que representan fuerzas y movimientos, aplicando las leyes de la mecánica. Los conceptos clave para esta habilidad son:</p><ul><li><strong>Fuerza de Roce Estático vs. Cinético:</strong> Es fundamental comprender que la fuerza de roce estático (\\(f_s\\)) se opone al inicio del movimiento y su valor se adapta a la fuerza aplicada hasta alcanzar un valor máximo (\\(f_{s,\\text{max}}\\)). Una vez que el objeto se mueve, actúa la fuerza de roce cinético (\\(f_k\\)), que es generalmente menor que \\(f_{s,\\text{max}}\\) y relativamente constante.</li><li><strong>Segunda Ley de Newton (\\(F_{\\text{neta}} = ma\\)):</strong> Es crucial para relacionar la fuerza neta con la aceleración. Si la fuerza neta y la aceleración son cero, el objeto está en reposo o con velocidad constante. Si hay una fuerza neta, habrá aceleración en la misma dirección. Si el objeto está frenando (desacelerando), la fuerza neta y la aceleración tienen dirección opuesta a la velocidad.</li><li><strong>Análisis por Tramos:</strong> Para gráficos complejos, es útil dividir el análisis en tramos de tiempo donde las condiciones o las fuerzas cambian, permitiendo una comprensión clara de la situación en cada fase del movimiento.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1762721286838-5": {
+    "title": "A. Habilidad: Diseño Experimental",
+    "key_concepts_html": "<p>Esta sección evalúa la comprensión de los principios fundamentales de la geodinámica terrestre, específicamente el movimiento de las placas tectónicas, y cómo se puede diseñar un experimento para estudiarlo. Los puntos clave incluyen:</p><ul><li><strong>Placas Tectónicas y Límites:</strong> La Tierra está compuesta por varias placas tectónicas que se mueven constantemente. Los principales tipos de límites entre placas son:<ul><li><strong>Convergentes:</strong> Dos placas se mueven una hacia la otra, lo que puede resultar en subducción o colisión.</li><li><strong>Divergentes:</strong> Dos placas se separan, creando nueva corteza.</li><li><strong>Transformantes:</strong> Dos placas se deslizan lateralmente una respecto a la otra.</li></ul></li><li><strong>Medición del Movimiento Tectónico:</strong> El movimiento de las placas tectónicas es un proceso geológico muy lento, generalmente del orden de centímetros por año. Para detectar y medir estos movimientos, se requieren:<ul><li><strong>Observaciones a largo plazo:</strong> Periodos de medición de años o décadas para observar cambios significativos en la distancia.</li><li><strong>Mediciones relativas:</strong> Las estaciones de monitoreo deben estar ubicadas en diferentes placas para medir su movimiento relativo. Si las estaciones están en la misma placa, solo se detecta deformación interna.</li></ul></li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1762721286838-6": {
+    "title": "A. Habilidad: Aplicación de Principios y Conceptos",
+    "key_concepts_html": "<p>Esta sección se enfoca en la comprensión de los principios fundamentales de la electricidad, el comportamiento de los circuitos y la función de los dispositivos eléctricos cotidianos. Los conceptos clave incluyen:</p><ul><li><strong>Potencia Eléctrica (\\(P\\)):</strong> Representa la tasa a la que la energía eléctrica se consume o se transforma. Para un voltaje constante (\\(V\\)), la potencia disipada por un circuito es \\(P = \\frac{V^2}{R_{eq}}\\), donde \\(R_{eq}) es la resistencia equivalente. Para maximizar la potencia en un circuito con fuente de voltaje constante, se debe minimizar la resistencia equivalente.</li><li><strong>Resistencia Equivalente:</strong><ul><li><strong>En serie:</strong> \\(R_{eq} = R_1 + R_2 + ...\\). La resistencia total aumenta.</li><li><strong>En paralelo:</strong> \\(\\frac{1}{R_{eq}} = \\frac{1}{R_1} + \\frac{1}{R_2} + ...\\). La resistencia total disminuye.</li></ul></li><li><strong>Energía y Potencia:</strong> La energía (\\(E\\)) necesaria para un proceso es fija (\\(E = Pt\\)). Si el tiempo (\\(t\\)) para realizar el proceso varía, es directamente debido a una diferencia en la potencia (\\(P\\)) del dispositivo.</li><li><strong>Transformadores Eléctricos:</strong> Son dispositivos que modifican el nivel de voltaje de la corriente alterna. Los transformadores reductores (\"step-down\") disminuyen el voltaje de entrada a un nivel más bajo, adecuado para muchos aparatos electrónicos. La potencia (\\(P=VI\\)) se conserva (idealmente).</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1762721286838-7": {
+    "title": "B. Habilidad: Interpretación de Gráficos",
+    "key_concepts_html": "<p>Esta sección se enfoca en la capacidad de interpretar gráficos relacionados con la electricidad y los circuitos, especialmente en contextos domésticos. Los puntos clave incluyen:</p><ul><li><strong>Circuitos Domiciliarios y Conexiones en Paralelo:</strong> En los hogares, los aparatos se conectan en paralelo, lo que significa que el voltaje es el mismo para todos y la corriente total que sale de la fuente es la suma de las corrientes individuales de cada aparato encendido.</li><li><strong>Interruptores Automáticos (Disyuntores):</strong> Son dispositivos de seguridad diseñados para proteger el circuito de sobrecargas. Si la corriente total que circula por el circuito excede un límite preestablecido (por ejemplo, 20 A), el interruptor se \"dispara\" (se abre), cortando el flujo de corriente y protegiendo los aparatos y el cableado.</li><li><strong>Gráficos de Intensidad de Corriente vs. Tiempo:</strong> Estos gráficos representan la evolución de la corriente en un circuito a lo largo del tiempo. Los cambios escalonados indican la conexión o desconexión de aparatos que consumen una corriente constante. Una caída abrupta a cero puede indicar la acción de un interruptor automático.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  }
+};
+        const allProblemsData = [
+  {
+    "text": "En la clase de física, una estudiante ubica un espejo plano en forma perpendicular a una superficie de cartón grueso y un alfiler a una distancia conocida, frente al espejo. Luego, observa la imagen del alfiler formada por el espejo, desde las posiciones 1 a la 4, de forma rasante a la superficie, como se representa en la siguiente figura: <br><i>(La imagen muestra a una persona observando la imagen de un alfiler (objeto) en un espejo plano desde cuatro posiciones distintas. Desde cada posición, se traza una línea recta hacia el punto en el espejo donde se ve la imagen. Estas líneas, al prolongarse detrás del espejo, se cruzan en un solo punto, que corresponde a la ubicación de la imagen virtual).</i><br>En cada ocasión traza una recta desde el punto de observación hacia el lugar del espejo donde observa la imagen. Por último, retira el espejo, prolonga las líneas ya dibujadas y encuentra que todas se intersectan en un punto. Si luego la estudiante mide la distancia entre el punto de intersección y la ubicación del espejo, ¿cuál de los siguientes objetivos de investigación puede lograr con esta medición?",
+    "options": [
+      {
+        "text": "Determinar la relación entre la altura de un objeto y la altura de su imagen formada por reflexión en un espejo."
+      },
+      {
+        "text": "Determinar la relación entre la posición de un objeto y la distancia focal de un espejo."
+      },
+      {
+        "text": "Determinar la relación entre el ángulo de incidencia y el ángulo de reflexión en un espejo."
+      },
+      {
+        "text": "Determinar la relación entre la posición de un objeto y la posición de su imagen formada por reflexión en un espejo."
+      }
+    ],
+    "correct": 3,
+    "explanation": "El procedimiento descrito es un método experimental para localizar la imagen virtual formada por un espejo plano. El punto donde se intersectan las prolongaciones de las líneas de visión es, por definición, la posición de la imagen. La estudiante ya conoce la posición del objeto (el alfiler). Al medir la distancia desde el punto de intersección (la imagen) hasta la ubicación del espejo, puede compararla con la distancia conocida desde el alfiler (el objeto) hasta el espejo. Esto le permite cumplir el objetivo de determinar la relación entre la distancia del objeto (\\(d_o\\)) y la distancia de la imagen (\\(d_i\\)) en un espejo plano.",
+    "hints": [
+      "¿Qué características tiene la imagen formada por un espejo plano en cuanto a su posición y distancia?",
+      "En un espejo plano, la distancia del objeto al espejo (\\(d_o\\)) se relaciona directamente con la distancia de la imagen al espejo (\\(d_i\\)). El experimento busca verificar precisamente esta relación.",
+      "El punto de observación y la imagen virtual son claves para trazar las líneas. El objetivo es comparar la ubicación conocida del objeto con la ubicación determinada de la imagen."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "57",
+    "internalId": "q-1762721286838-0.5654258391779448",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762727486409-un2rv5uek0p-Screenshot_20251109_192811.png",
+      "filename": "Screenshot_20251109_192811.png"
+    },
+    "id": "q-ai-cat-1762721286838-0-0"
+  },
+  {
+    "text": "Un grupo de personas analiza la luz proveniente de un cúmulo de galaxias, para indagar si hay relación entre el movimiento del cúmulo respecto del Sistema Solar y su distancia a este. Al respecto, ¿cuál de las siguientes opciones representa un objetivo de investigación que se ajusta a la investigación del grupo de personas?",
+    "options": [
+      {
+        "text": "Determinar la relación entre la rapidez de propagación de la luz emitida por el cúmulo de galaxias, y la posición del Sol."
+      },
+      {
+        "text": "Determinar la relación entre la frecuencia de la luz percibida, proveniente del cúmulo de galaxias, y la distancia entre ellas y el Sol."
+      },
+      {
+        "text": "Determinar la relación entre la rapidez de propagación de la luz emitida por el cúmulo de galaxias, y la velocidad relativa de este cúmulo de galaxias y el Sol."
+      },
+      {
+        "text": "Determinar la relación entre la frecuencia de la luz percibida, proveniente del cúmulo de galaxias, y la rapidez de propagación de la luz emitida por el Sol."
+      }
+    ],
+    "correct": 1,
+    "explanation": "El movimiento de las galaxias con respecto a nosotros se determina a través del efecto Doppler en la luz que emiten. Si una galaxia se aleja, la frecuencia de la luz que percibimos disminuye (se corre hacia el rojo o \"redshift\"). La magnitud de este corrimiento en la frecuencia permite calcular la velocidad de recesión. La investigación descrita busca relacionar este movimiento (medido a través de la frecuencia percibida) con la distancia a la galaxia. Este es el fundamento de la Ley de Hubble, que establece una relación directa entre la velocidad de recesión de una galaxia y su distancia. Por lo tanto, el objetivo es relacionar la frecuencia de la luz percibida con la distancia.",
+    "hints": [
+      "¿Cómo se manifiesta el movimiento de fuentes de luz en las ondas que percibimos, según el efecto Doppler?",
+      "La velocidad a la que una galaxia se aleja de nosotros se puede inferir de cómo cambia la frecuencia de su luz. ¿Qué ley fundamental de la cosmología relaciona esta velocidad con la distancia?",
+      "Recuerda la Ley de Hubble, que expresa \\(v = H_0 d\\), donde \\(v\\) está ligada a los cambios en la frecuencia de la luz."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "58",
+    "internalId": "q-1762721286838-0.26442486251359754",
+    "id": "q-ai-cat-1762721286838-0-1"
+  },
+  {
+    "text": "Un grupo de estudiantes aficionados a la astronomía observa un eclipse lunar total, comúnmente conocido como \"Luna de sangre\" debido a la tonalidad rojiza adquirida por la Luna. Este fenómeno ocurre cuando la Tierra se interpone entre el Sol y la Luna, tal como se muestra en la imagen. Durante el eclipse, la luz solar se desvía al pasar a través de la atmósfera terrestre, lo que permite que la Luna sea visible en lugar de quedar completamente oculta. Si los estudiantes desean realizar una investigación para explicar el tono rojizo de la Luna, ¿cuál de las siguientes preguntas de investigación es la que permitiría abordar de mejor forma la situación?<br><i>(La imagen muestra el alineamiento Sol-Tierra-Luna durante un eclipse lunar. Se ilustra cómo la Tierra proyecta una sombra (umbra y penumbra) y la Luna pasa a través de ella).</i>",
+    "options": [
+      {
+        "text": "¿Cómo afecta el índice de refracción de la atmósfera en la dispersión de la luz proveniente del Sol?"
+      },
+      {
+        "text": "¿Cómo influye la posición de la Luna en la reflexión de la luz proveniente del Sol?"
+      },
+      {
+        "text": "¿Cómo influye el movimiento elíptico de la Tierra alrededor del Sol en el cambio de la longitud de onda de la luz proveniente del Sol?"
+      },
+      {
+        "text": "¿Cómo afectan las condiciones atmosféricas a la visualización de eclipses de diferente origen?"
+      }
+    ],
+    "correct": 0,
+    "explanation": "El color rojizo de la \"Luna de sangre\" se debe a dos fenómenos que ocurren en la atmósfera terrestre: la dispersión de Rayleigh y la refracción. Cuando la luz del Sol atraviesa la atmósfera de la Tierra, la luz de longitudes de onda más cortas (azul, violeta) se dispersa en todas direcciones, mientras que la luz de longitudes de onda más largas (rojo, naranja) pasa con mayor facilidad. Esta luz rojiza es luego refractada (desviada) por la atmósfera hacia la sombra de la Tierra, iluminando la Luna. La refracción y la dispersión dependen del índice de refracción del aire. Por lo tanto, la pregunta que mejor aborda la causa del color es cómo el índice de refracción de la atmósfera afecta la dispersión de la luz solar.",
+    "hints": [
+      "¿Qué fenómeno óptico explica por qué el cielo es azul y los atardeceres son rojos, y cómo se relaciona con la atmósfera?",
+      "El paso de la luz a través de un medio transparente como la atmósfera terrestre implica un cambio de dirección y una separación de colores. ¿Qué propiedad del medio describe cuánto se desvía la luz?",
+      "Considera que el índice de refracción de la atmósfera no es el mismo para todos los colores de la luz. Esto es clave para entender la dispersión y la refracción que dirigen la luz roja hacia la Luna."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "59",
+    "internalId": "q-1762721286838-0.48604328516185447",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762727486409-dx2kp3j3dt-Screenshot_20251109_192907.png",
+      "filename": "Screenshot_20251109_192907.png"
+    },
+    "id": "q-ai-cat-1762721286838-0-2"
+  },
+  {
+    "text": "Una persona estudia el comportamiento de la luz al pasar desde el aire a un prisma. En primera instancia, verifica que un haz de luz blanca al pasar por el prisma se descompone en los colores del arcoíris, donde el violeta es el que más desviación tiene respecto de la trayectoria original. Luego, repite el experimento con un puntero láser de color rojo, y se percata que el haz de luz solo se desvía, manteniendo su color. Al respecto,",
+    "options": [
+      {
+        "text": "Al ingresar al prisma, la luz roja mantiene constante su intensidad."
+      },
+      {
+        "text": "Al ingresar al prisma, la luz roja mantiene constante su rapidez."
+      },
+      {
+        "text": "Al ingresar al prisma, la luz de mayor frecuencia disminuye más su amplitud que la de menor frecuencia."
+      },
+      {
+        "text": "Al ingresar al prisma, la luz de mayor frecuencia disminuye más su rapidez que la de menor frecuencia."
+      }
+    ],
+    "correct": 3,
+    "explanation": "El fenómeno descrito es la dispersión cromática. Ocurre porque el índice de refracción (\\(n\\)) del material del prisma es diferente para cada color (frecuencia) de la luz. La rapidez de la luz en un medio está dada por \\(v = c/n\\). El experimento muestra que la luz violeta (de mayor frecuencia) se desvía más que la luz roja (de menor frecuencia). Una mayor desviación implica un mayor índice de refracción. Por lo tanto, \\(n_{\\text{violeta}} > n_{\\text{rojo}}\\\text{}\\). Como la rapidez es inversamente proporcional al índice de refracción, esto significa que \\(v_{\\text{violeta}} < v_{\\text{rojo}}\\\text{}\\). Es decir, la luz de mayor frecuencia (violeta) viaja más lento dentro del prisma y, por ende, su rapidez disminuye más que la de la luz de menor frecuencia (roja).",
+    "hints": [
+      "¿Cómo se relacionan la frecuencia de la luz con su color en el espectro visible?",
+      "Cuando la luz pasa de un medio a otro (como del aire al prisma), ¿qué sucede con su rapidez y cómo se relaciona con el índice de refracción del nuevo medio?",
+      "Recuerda que una mayor desviación de la luz implica un mayor índice de refracción en ese material. ¿Cómo afecta esto a la rapidez de la luz para diferentes colores?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "60",
+    "internalId": "q-1762721286838-0.7345173645292684",
+    "id": "q-ai-cat-1762721286838-1-0"
+  },
+  {
+    "text": "Una persona quiere verificar lo que dice su libro de óptica sobre la formación de imágenes en espejos cóncavos. Para ello, ubica una manzana frente a un espejo cóncavo, en un punto igual a la distancia focal del espejo, y espera que no se forme imagen. Al realizar el procedimiento se percata que en el espejo aparece una imagen distorsionada de la manzana. ¿Cuál es la razón por la cual se observa imagen?",
+    "options": [
+      {
+        "text": "La superficie del objeto es rugosa."
+      },
+      {
+        "text": "El objeto es demasiado grande."
+      },
+      {
+        "text": "El espejo es más grande que el objeto."
+      },
+      {
+        "text": "La superficie del espejo no refleja toda la luz que recibe."
+      }
+    ],
+    "correct": 1,
+    "explanation": "La regla de que \"no se forma imagen\" cuando un objeto se ubica en el foco de un espejo cóncavo es una idealización que aplica a un objeto puntual ubicado exactamente en el foco. Para un objeto puntual, los rayos reflejados emergen paralelos y nunca convergen para formar una imagen. Sin embargo, una manzana es un objeto extenso, no un punto. Solo el punto central de la manzana puede estar exactamente en el foco. Los demás puntos del objeto (la parte superior, los lados) están ligeramente fuera del foco. Los rayos de luz provenientes de estos otros puntos sí convergen para formar una imagen, que generalmente será real, invertida, muy magnificada y formada \"en el infinito\", lo que en la práctica se percibe como una imagen grande y distorsionada. La razón fundamental por la que se ve una imagen es el tamaño no nulo del objeto.",
+    "hints": [
+      "Considera la diferencia entre un objeto puntual idealizado en los diagramas de rayos y un objeto real y extenso como una manzana.",
+      "Según la ecuación de los espejos, ¿qué sucede con la distancia de la imagen (\\(d_i\\)) cuando el objeto está exactamente en el foco (\\(d_o = f\\))?",
+      "Una imagen que se forma 'en el infinito' significa que los rayos reflejados son paralelos. Sin embargo, ¿qué pasa si el objeto no es un punto sino que tiene un tamaño considerable?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "62",
+    "internalId": "q-1762721286838-0.09313310809604003",
+    "id": "q-ai-cat-1762721286838-1-1"
+  },
+  {
+    "text": "Una persona estudia la formación de imágenes en espejos parabólicos. Para tal efecto, la persona toma un juguete y lo ubica en cuatro posiciones diferentes con respecto a un espejo parabólico S de distancia focal determinada, registrando si se obtiene o no la imagen del juguete en el espejo en cada caso. Luego, la persona repite el procedimiento utilizando otro espejo parabólico T de distancia focal diferente a la del espejo anterior. Los datos recopilados por la persona son presentados en la siguiente tabla: <br><table><thead><tr><th>Posición del juguete con respecto al espejo</th><th>Posición 1</th><th>Posición 2</th><th>Posición 3</th><th>Posición 4</th></tr></thead><tbody><tr><td>¿Se forma imagen en el espejo S?</td><td>Sí</td><td>No</td><td>Sí</td><td>Sí</td></tr><tr><td>¿Se forma imagen en el espejo T?</td><td>Sí</td><td>Sí</td><td>No</td><td>Sí</td></tr></tbody></table>Al respecto, ¿cuál de las siguientes conclusiones es acorde a los resultados de la tabla?",
+    "options": [
+      {
+        "text": "La formación de la imagen de un objeto en un espejo parabólico depende del tamaño del objeto."
+      },
+      {
+        "text": "La formación de la imagen de un objeto en un espejo parabólico depende de la curvatura del espejo."
+      },
+      {
+        "text": "El tamaño de la imagen del objeto formada en un espejo parabólico depende de la ubicación del objeto con respecto al espejo."
+      },
+      {
+        "text": "La orientación de la imagen del objeto formada en un espejo parabólico depende de la ubicación del objeto con respecto al espejo."
+      }
+    ],
+    "correct": 1,
+    "explanation": "El experimento compara los resultados de dos espejos diferentes, S y T, que tienen \"distancia focal diferente\". La distancia focal de un espejo está determinada por su curvatura. La tabla muestra que, para las mismas posiciones del objeto, los resultados (si se forma o no una imagen) son distintos para cada espejo. Por ejemplo, en la posición 2, S no forma imagen pero T sí lo hace. En la posición 3, ocurre lo contrario. Esta diferencia en los resultados, manteniendo la posición del objeto constante, solo puede explicarse por la diferencia entre los espejos, que es su curvatura (y, por lo tanto, su distancia focal).",
+    "hints": [
+      "Observa la tabla: ¿qué variable se mantuvo constante y qué variable se cambió entre los espejos S y T?",
+      "La distancia focal de un espejo parabólico, ¿de qué propiedad geométrica fundamental del espejo depende?",
+      "Las diferencias en la formación de imágenes entre los espejos S y T para las mismas posiciones del objeto, ¿a qué atributo del espejo deben atribuirse?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "61",
+    "internalId": "q-1762721286838-0.11125574594986598",
+    "id": "q-ai-cat-1762721286838-2-0"
+  },
+  {
+    "text": "En el interior de un ascensor en reposo, se cuelga un objeto desde uno de los extremos de un resorte ideal, cuya constante elástica es 4 N/cm, alongándose 6 cm respecto a su posición de equilibrio. Posteriormente el ascensor se eleva con una rapidez constante de 2 m/s. Considerando que la magnitud de la aceleración de gravedad \\(g\\) es 10 m/s², ¿cuál es la masa del objeto?",
+    "options": [
+      {
+        "text": "2,4 kg"
+      },
+      {
+        "text": "3,0 kg"
+      },
+      {
+        "text": "12,0 kg"
+      },
+      {
+        "text": "15,0 kg"
+      },
+      {
+        "text": "48,0 kg"
+      }
+    ],
+    "correct": 0,
+    "explanation": "La clave del problema es que tanto en la situación de \"reposo\" como en la de \"rapidez constante\", la aceleración del sistema es cero (\\(a=0\\)). Según la Primera Ley de Newton, si la aceleración es nula, la fuerza neta sobre el objeto también es nula. Las fuerzas que actúan sobre el objeto son la fuerza elástica del resorte (\\(F_e\\)) hacia arriba y la fuerza de gravedad o peso (\\(W\\)) hacia abajo. En equilibrio: \\(\\sum F = F_e - W = 0 \\implies F_e = W\\). Usando la Ley de Hooke (\\(F_e = kx\\)) y la fórmula del peso (\\(W = mg\\)): \\(kx = mg\\). Para resolver, primero debemos asegurar que todas las unidades estén en el Sistema Internacional (SI): Constante elástica: \\(k = 4 \\frac{\\text{N}}{\\text{cm}} \\times \\frac{100 \\text{ cm}}{1 \\text{ m}} = 400 \\frac{\\text{N}}{\\text{m}}\\\text{}\\). Elongación: \\(x = 6 \\text{ cm} = 0.06 \\text{ m}\\\text{}\\). Gravedad: \\(g = 10 \\frac{\\text{m}}{\\text{s}^2}\\\text{}\\). Ahora, despejamos la masa \\(m\\): \\(m = \\frac{kx}{g} = \\frac{(400 \\text{ N/m})(0.06 \\text{ m})}{10 \\text{ m/s}^2} = \\frac{24 \\text{ N}}{10 \\text{ m/s}^2} = 2.4 \\text{ kg}\\\text{}\\).",
+    "hints": [
+      "¿Cuál es la condición para que un objeto se encuentre en equilibrio, ya sea en reposo o con velocidad constante?",
+      "Identifica las fuerzas que actúan sobre el objeto. ¿Qué leyes físicas rigen la fuerza ejercida por un resorte y el peso de un objeto?",
+      "Asegúrate de convertir las unidades de la constante elástica y la elongación a las unidades del Sistema Internacional (SI) antes de aplicar las fórmulas. Utiliza \\(F_e = kx\\) y \\(W = mg\\), y recuerda que en equilibrio \\(F_e = W\\)."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "66",
+    "internalId": "q-1762721286838-0.15563995562755306",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762727486409-xxyyll5d43j-Screenshot_20251109_192932.png",
+      "filename": "Screenshot_20251109_192932.png"
+    },
+    "id": "q-ai-cat-1762721286838-3-0"
+  },
+  {
+    "text": "Una persona busca analizar la relación entre la fuerza neta ejercida sobre un cuerpo y su movimiento. Para ello, ubica una canasta con maní en un plano inclinado en 20° respecto de la horizontal y observa que esta se mantiene en reposo. ¿Cuál de las siguientes predicciones debiese cumplirse en la situación descrita?",
+    "options": [
+      {
+        "text": "Si se inclina la superficie en 10°, en lugar de 20°, eventualmente la canasta deslizará."
+      },
+      {
+        "text": "Si se reemplaza la superficie por otra más rugosa, la canasta deslizará."
+      },
+      {
+        "text": "Si se saca cierta cantidad de maníes de la canasta, esta última deslizará."
+      },
+      {
+        "text": "Si se aumenta el ángulo de inclinación del plano, eventualmente la canasta deslizará."
+      }
+    ],
+    "correct": 3,
+    "explanation": "Un objeto en un plano inclinado está sujeto a la componente del peso que tira de él hacia abajo del plano (\\(F_{g\\parallel} = mg\\sin\\theta\\)) y a la fuerza de roce estático que se opone a este movimiento (\\(f_s\\)). El objeto permanecerá en reposo mientras la fuerza hacia abajo sea menor o igual a la fuerza de roce estático máxima (\\(f_{s,\\text{max}} = \\mu_s N = \\mu_s mg\\cos\\theta\\)). Al aumentar el ángulo \\(\\theta\\): El término \\(\\sin\\theta\\) aumenta, incrementando la fuerza que tira de la canasta hacia abajo. Al mismo tiempo, el término \\(\\cos\\theta\\) disminuye, lo que reduce la fuerza normal y, por lo tanto, la fuerza de roce estático máxima que puede soportar. Eventualmente, se alcanzará un ángulo crítico en el que la componente del peso superará a la fuerza de roce máxima, y la canasta comenzará a deslizar. Las otras opciones son incorrectas porque disminuir el ángulo (A), hacer la superficie más rugosa (B), o quitar masa (C) harían que el deslizamiento fuera *menos* probable, no más.",
+    "hints": [
+      "¿Qué fuerzas actúan sobre un objeto en un plano inclinado y cómo se descomponen?",
+      "¿Cómo se relaciona la componente del peso que tira hacia abajo del plano con el ángulo de inclinación (\\(\\theta\\))? ¿Y cómo se relaciona la fuerza de roce estático máxima con el ángulo?",
+      "Piensa en cómo cambian \\(\\sin\\theta\\) y \\(\\cos\\theta\\) a medida que el ángulo \\(\\theta\\) aumenta, y cómo esto afecta las fuerzas que intentan mover el objeto y las que lo mantienen en reposo."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "63",
+    "internalId": "q-1762721286838-0.385126370601637",
+    "id": "q-ai-cat-1762721286838-3-1"
+  },
+  {
+    "text": "La siguiente figura representa dos bloques de masas \\(m_1\\) y \\(m_2\\), conectados por una cuerda delgada e inextensible que pasa por una polea ideal. Si actúa la fuerza de roce debido a la interacción entre el bloque de masa \\(m_1\\) la superficie horizontal, ¿cuál de las siguientes condiciones se debe cumplir para que ambos bloques aumenten su rapidez?<br><i>(La imagen muestra un sistema de poleas simple, con una masa m₁ sobre una mesa horizontal y una masa m₂ colgando verticalmente, conectadas por una cuerda que pasa por una polea en el borde de la mesa).</i>",
+    "options": [
+      {
+        "text": "Que la magnitud de la fuerza que ejerce la cuerda sobre los bloques sea menor que la magnitud de la fuerza peso del bloque de masa \\(m_2\\)."
+      },
+      {
+        "text": "Que la magnitud de la fuerza que ejerce la cuerda sobre los bloques sea menor que la magnitud de la fuerza peso del bloque de masa \\(m_1\\)."
+      },
+      {
+        "text": "Que la magnitud de la fuerza normal sea mayor que la magnitud de la fuerza que ejerce la cuerda sobre los bloques."
+      },
+      {
+        "text": "Que la magnitud de la fuerza normal sea mayor que la magnitud de la fuerza de roce."
+      }
+    ],
+    "correct": 0,
+    "explanation": "Para que el sistema \"aumente su rapidez\", debe tener una aceleración en la dirección del movimiento (\\(m_1\\) a la derecha, \\(m_2\\) hacia abajo). Analicemos las fuerzas sobre el bloque \\(m_2\\) usando la Segunda Ley de Newton. Las fuerzas que actúan sobre \\(m_2\\) son su peso (\\(W_2 = m_2g\\)) hacia abajo y la tensión de la cuerda (\\(T\\)) hacia arriba. La fuerza neta sobre \\(m_2\\) es: \\(F_{\\text{neta},2} = W_2 - T\\). Según la Segunda Ley de Newton, \\(F_{\\text{neta},2} = m_2a\\). Para que el bloque acelere hacia abajo (\\(a > 0\\)), la fuerza neta debe ser positiva y apuntar hacia abajo. \\(m_2a = W_2 - T\\). \\(T = W_2 - m_2a\\). Dado que \\(m_2a\\) es un valor positivo, esta ecuación implica necesariamente que la tensión \\(T\\) debe ser menor que el peso \\(W_2\\). Si la tensión fuera igual o mayor que el peso, el bloque no podría acelerar hacia abajo.",
+    "hints": [
+      "Considera el bloque colgante (\\(m_2\\)). ¿Qué fuerzas actúan sobre él y en qué dirección?",
+      "Para que el bloque colgante (\\(m_2\\)) acelere hacia abajo, ¿cómo debe ser la fuerza neta que actúa sobre él? ¿Qué implicaciones tiene esto para la relación entre la fuerza de gravedad y la tensión de la cuerda?",
+      "Aplica la Segunda Ley de Newton (\\(F_{\\text{neta}} = ma\\)) al bloque \\(m_2\\). Si \\(a\\) es positiva (aceleración hacia abajo), ¿qué relación debe haber entre su peso y la tensión de la cuerda?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "65",
+    "internalId": "q-1762721286838-0.8637201060442299",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762727486409-7i6o37dtkjn-Screenshot_20251109_193018.png",
+      "filename": "Screenshot_20251109_193018.png"
+    },
+    "id": "q-ai-cat-1762721286838-3-2"
+  },
+  {
+    "text": "Un grupo de personas realiza una investigación sobre la fuerza de roce entre un bloque y una superficie horizontal y rugosa. En principio, se le ejerce una fuerza horizontal F, que aumenta progresivamente desde 0 s hasta 5 s, instante en el que el bloque comienza a moverse. Finalmente, a los 8 s el bloque se detiene. El siguiente gráfico representa la fuerza aplicada al bloque, en función del tiempo. <br><i>(El gráfico muestra que la Fuerza aplicada aumenta linealmente de 0 a 20 N entre t=0s y t=5s. Luego, se mantiene constante en 20 N hasta t=7s. Finalmente, disminuye linealmente de 20 N a 0 N entre t=7s y t=8s).</i><br>Considerando la información que se expone en este procedimiento, ¿cuál de las siguientes afirmaciones representa una conclusión de esta investigación?",
+    "options": [
+      {
+        "text": "Entre 0 s y 5 s, la fuerza de roce sobre el bloque tiene magnitud nula."
+      },
+      {
+        "text": "A los 5 s, el sentido de la fuerza aplicada sobre el bloque cambia."
+      },
+      {
+        "text": "Entre 7 s y 8 s, el sentido de la fuerza neta es contrario al del movimiento."
+      },
+      {
+        "text": "A los 7 s, la magnitud de la aceleración del bloque es mínima."
+      }
+    ],
+    "correct": 2,
+    "explanation": "De 0 a 5 s: El bloque está en reposo. La fuerza de roce estático es igual y opuesta a la fuerza aplicada, por lo que no es nula. (A es incorrecta). A los 5 s: El bloque comienza a moverse. La fuerza aplicada ha superado la fuerza de roce estático máxima (que es de 20 N). La fuerza aplicada no cambia de sentido. (B es incorrecta). De 5 a 7 s: El bloque se mueve bajo una fuerza aplicada de 20 N. Se opone la fuerza de roce cinético (que es menor que 20 N), por lo que hay una fuerza neta positiva y el bloque acelera. De 7 a 8 s: La fuerza aplicada disminuye de 20 N a 0 N, pero el bloque sigue moviéndose hacia adelante hasta detenerse en t=8s. Como el bloque está frenando, su aceleración es negativa (desaceleración). Una aceleración negativa significa que la fuerza neta está en la dirección opuesta al movimiento. Esto ocurre porque la fuerza de roce cinético (que sigue actuando) es mayor que la fuerza aplicada (que está disminuyendo). (C es correcta). A los 7 s: La fuerza neta es \\(F_{\\text{neta}} = 20\\,\\text{N} - f_{\\text{cinético}}\\\text{}\\). No hay razón para suponer que la aceleración es mínima en este punto. (D es incorrecta).",
+    "hints": [
+      "Analiza el movimiento del bloque en cada intervalo de tiempo: ¿está en reposo, acelerando o desacelerando?",
+      "¿Cómo se relaciona la fuerza de roce estático con la fuerza aplicada cuando el bloque está en reposo? ¿Y qué sucede cuando comienza a moverse?",
+      "Si un objeto se está deteniendo (desacelerando), ¿cuál es la dirección de la fuerza neta en relación con la dirección de su movimiento?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "67",
+    "internalId": "q-1762721286838-0.8200710138564534",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762727486409-kjm1pgpm6nk-Screenshot_20251109_192955.png",
+      "filename": "Screenshot_20251109_192955.png"
+    },
+    "id": "q-ai-cat-1762721286838-4-0"
+  },
+  {
+    "text": "En el siguiente esquema, utilizado por un profesor para explicar que, P y Q representan dos placas tectónicas y 1, 2, 3, 4 y 5 representan estaciones de monitoreo que registran movimientos muy pequeños de cada placa tectónica.<br><i>(La imagen muestra dos placas tectónicas contiguas, P y Q. Las estaciones 1, 2 y 3 están en la placa Q. Las estaciones 4 y 5 están en la placa P. Las estaciones 3 y 4 están cerca del límite entre ambas placas).</i><br>Considerando este esquema, ¿cuál de los siguientes procedimientos es el que mejor se enfoca en determinar si entre las placas tectónicas P y Q hay un límite convergente?",
+    "options": [
+      {
+        "text": "Registrar la distancia entre las estaciones de monitoreo 4 y 3 por una década."
+      },
+      {
+        "text": "Registrar la distancia entre las estaciones de monitoreo 5 y 4 cada un minuto durante 24 horas."
+      },
+      {
+        "text": "Registrar la distancia entre las estaciones de monitoreo 1 y 2 por una década."
+      },
+      {
+        "text": "Registrar la distancia entre las estaciones de monitoreo 3 y 5 cada un minuto durante 24 horas."
+      }
+    ],
+    "correct": 0,
+    "explanation": "Un límite convergente es aquel donde dos placas tectónicas se mueven una hacia la otra. Para detectar este movimiento, se debe medir la distancia entre un punto en una placa y un punto en la otra placa. La opción A: Mide la distancia entre la estación 4 (placa P) y la estación 3 (placa Q). Si esta distancia disminuye a lo largo del tiempo, confirma que las placas están convergiendo. Escala de tiempo: El movimiento de las placas es extremadamente lento (centímetros por año). Por lo tanto, se necesita un período de observación largo, como una década, para detectar un cambio significativo. Las opciones con escalas de tiempo de 24 horas (B y D) son inadecuadas. Ubicación de las estaciones: Las opciones B y C miden la distancia entre estaciones en la misma placa, lo que serviría para medir la deformación interna de la placa, pero no el movimiento relativo entre las dos placas.",
+    "hints": [
+      "¿Qué significa que un límite entre placas sea 'convergente' en términos de movimiento relativo de las placas?",
+      "Para medir el movimiento relativo entre dos placas, ¿dónde deberían ubicarse las estaciones de monitoreo?",
+      "Considerando la velocidad a la que se mueven las placas tectónicas, ¿qué escala de tiempo sería necesaria para detectar un cambio significativo en la distancia entre dos puntos?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "69",
+    "internalId": "q-1762721286838-0.5944887068874012",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762727486409-mc10z9jb8e-Screenshot_20251109_193046.png",
+      "filename": "Screenshot_20251109_193046.png"
+    },
+    "id": "q-ai-cat-1762721286838-5-0"
+  },
+  {
+    "text": "Una persona construye cuatro circuitos eléctricos, cada uno de ellos con tres ampolletas de igual resistencia conectadas a una batería de voltaje constante, tal como se indica en las figuras. ¿Cuál de los circuitos construidos posee la mayor potencia disipada?<br><i>(Las imágenes muestran cuatro configuraciones de circuitos con tres ampolletas idénticas):</i><ul><li><i>A) Una en serie con un par en paralelo.</i></li><li><i>B) Las tres en paralelo.</i></li><li><i>C) Las tres en serie.</i></li><li><i>D) Una en paralelo con un par en serie.</i></li></ul>",
+    "options": [
+      {
+        "text": "Circuito A"
+      },
+      {
+        "text": "Circuito B"
+      },
+      {
+        "text": "Circuito C"
+      },
+      {
+        "text": "Circuito D"
+      }
+    ],
+    "correct": 1,
+    "explanation": "La potencia total disipada por un circuito con una fuente de voltaje constante (\\(V\\)) es \\(P = \\frac{V^2}{R_{eq}}\\). Para maximizar la potencia (\\(P\\)), se debe minimizar la resistencia equivalente (\\(R_{eq}\\)) del circuito. Sea \\(R\\) la resistencia de cada ampolleta. Circuito A (Serie con paralelo): \\(R_{eq} = R + \\frac{R}{2} = 1.5R\\). Circuito B (Tres en paralelo): \\(\\frac{1}{R_{eq}} = \\frac{1}{R} + \\frac{1}{R} + \\frac{1}{R} = \\frac{3}{R} \\implies R_{eq} = \\frac{R}{3} \\approx 0.33R\\). Circuito C (Tres en serie): \\(R_{eq} = R + R + R = 3R\\). Circuito D (Paralelo con serie): \\(R_{eq} = \\left(\\frac{1}{R} + \\frac{1}{2R}\\right)^{-1} = \\left(\\frac{3}{2R}\\right)^{-1} = \\frac{2R}{3} \\approx 0.67R\\). El circuito B (todas en paralelo) tiene la menor resistencia equivalente. Por lo tanto, disipará la mayor cantidad de potencia total.",
+    "hints": [
+      "Para una fuente de voltaje constante, ¿cómo se relaciona la potencia disipada en un circuito con su resistencia equivalente?",
+      "Calcula la resistencia equivalente para cada una de las configuraciones. ¿Cuál configuración produce la menor resistencia total?",
+      "Recuerda que conectar resistencias en paralelo siempre resulta en una resistencia equivalente menor que cualquiera de las resistencias individuales, mientras que en serie, la resistencia total aumenta."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "76",
+    "internalId": "q-1762721286838-0.49778475865197247",
+    "id": "q-ai-cat-1762721286838-6-0"
+  },
+  {
+    "text": "Un grupo de estudiantes registra cuánto tiempo tarda en hervir una misma cantidad de agua que estaba a temperatura ambiente, usando dos hervidores eléctricos conectados al circuito eléctrico domiciliario. Si el tiempo que demora en hervir el agua es distinto en cada hervidor, ¿qué factor podría explicar lo anterior?",
+    "options": [
+      {
+        "text": "El voltaje aplicado a cada hervidor presenta variaciones."
+      },
+      {
+        "text": "Las potencias eléctricas de ambos hervidores son distintas."
+      },
+      {
+        "text": "La temperatura inicial del agua en cada hervidor era distinta."
+      },
+      {
+        "text": "Los hervidores fueron conectados a distintos enchufes."
+      }
+    ],
+    "correct": 1,
+    "explanation": "La energía necesaria para hervir una cantidad de agua (\\(Q = mc\\Delta T\\)) es la misma en ambos casos, ya que la masa, la sustancia y el cambio de temperatura son iguales. La potencia eléctrica (\\(P\\)) es la rapidez con la que se transfiere energía (\\(P = \\text{Energía}/\\text{tiempo}\\)). Por lo tanto, el tiempo necesario es \\(t = \\text{Energía}/P\\). Si la energía requerida es la misma, la única razón por la que los tiempos (\\(t\\)) son diferentes es que las potencias (\\(P\\)) de los hervidores son distintas. Un hervidor de mayor potencia transferirá la energía más rápidamente, tardando menos tiempo en hervir el agua.",
+    "hints": [
+      "¿Qué cantidad de energía se necesita para hervir una masa dada de agua desde una temperatura inicial específica hasta la ebullición?",
+      "¿Cómo se relaciona la potencia de un aparato eléctrico con la energía que consume o transfiere y el tiempo que tarda en hacerlo?",
+      "Si la energía total requerida es la misma, y el tiempo es diferente, ¿qué propiedad del hervidor debe ser necesariamente diferente?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "77",
+    "internalId": "q-1762721286838-0.18204118954005255",
+    "id": "q-ai-cat-1762721286838-6-1"
+  },
+  {
+    "text": "Algunos de los artefactos tecnológicos que se conectan al sistema eléctrico domiciliario requieren de un voltaje menor al que este proporciona, por lo que generalmente se utilizan con un dispositivo externo que adecua la intensidad de corriente que circula por estos. ¿Cuál de los siguientes aparatos cumple la función del dispositivo externo mencionado anteriormente?",
+    "options": [
+      {
+        "text": "El medidor eléctrico."
+      },
+      {
+        "text": "Los cables de corriente."
+      },
+      {
+        "text": "El interruptor automático."
+      },
+      {
+        "text": "El transformador eléctrico."
+      }
+    ],
+    "correct": 3,
+    "explanation": "La función de cambiar el nivel de voltaje de una corriente alterna (AC) es realizada por un transformador. Un transformador \"reductor\" (o *step-down*) disminuye el voltaje (por ejemplo, de 220 V de la red domiciliaria a 12 V para un dispositivo electrónico). Al reducir el voltaje, para una misma potencia (\\(P=VI\\)), la corriente aumenta, y viceversa. Los cargadores de notebooks, celulares y otros dispositivos electrónicos son esencialmente transformadores (junto con rectificadores para convertir AC a DC) que adaptan el alto voltaje de la pared al bajo voltaje que necesita el aparato.",
+    "hints": [
+      "¿Cuál es el propósito principal de un dispositivo que debe 'adecuar el voltaje' para un aparato electrónico?",
+      "¿Qué componente esencial se encuentra en los adaptadores de corriente de muchos dispositivos electrónicos para cambiar el voltaje de la red?",
+      "Considera la diferencia entre un interruptor (que abre/cierra un circuito), un medidor (que mide el consumo) y un dispositivo que altera específicamente el nivel de voltaje de una corriente alterna."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "78",
+    "internalId": "q-1762721286838-0.975569632747151",
+    "id": "q-ai-cat-1762721286838-6-2"
+  },
+  {
+    "text": "Una persona necesita conectar tres aparatos en uno de los circuitos de su hogar. El tostador funciona con una intensidad de corriente eléctrica de 8 A, el calefactor lo hace con 4 A, y el microondas con 10 A. Por otro lado, el interruptor automático que protege a este circuito soporta 20 A. Si la persona conecta inicialmente el tostador, luego el calefactor en un instante \\(t_2\\); y finalmente el microondas en \\(t_3\\), ¿cuál de los siguientes gráficos de intensidad de corriente I, que circula por el interruptor automático en función del tiempo t, representa de mejor manera la situación descrita?<br><i>(Los gráficos muestran la corriente (I) en el eje vertical y el tiempo (t) en el horizontal. Buscamos un gráfico de escalones que represente la suma de corrientes).</i>",
+    "options": [
+      {
+        "text": "Gráfico A"
+      },
+      {
+        "text": "Gráfico B"
+      },
+      {
+        "text": "Gráfico C"
+      },
+      {
+        "text": "Gráfico D"
+      }
+    ],
+    "correct": 0,
+    "explanation": "En un circuito domiciliario, los aparatos se conectan en paralelo, por lo que la corriente total es la suma de las corrientes de cada aparato encendido. Intervalo (0, \\(t_2\\)): Solo el tostador está encendido. La corriente total es 8 A. Intervalo (\\(t_2\\), \\(t_3\\)): Se enciende el calefactor. La corriente total es la suma del tostador y el calefactor: 8 A + 4 A = 12 A. En el instante \\(t_3\\)): Se enciende el microondas. La corriente total intenta ser 12 A + 10 A = 22 A. Acción del interruptor: El interruptor automático (disyuntor) está diseñado para cortar el circuito si la corriente supera los 20 A. Como 22 A es mayor que 20 A, el interruptor se \"dispara\" (se abre) instantáneamente en \\(t_3\\), y la corriente cae a 0 A. El gráfico A es el único que representa correctamente esta secuencia: un nivel de corriente inicial, un escalón hacia arriba a un segundo nivel en \\(t_2\\), y una caída abrupta a cero en \\(t_3\\).",
+    "hints": [
+      "En un circuito doméstico, ¿cómo se suman las corrientes de los aparatos conectados en paralelo?",
+      "Calcula la corriente total en cada etapa, a medida que se van conectando los aparatos.",
+      "¿Qué sucede con el interruptor automático si la corriente total excede su límite de 20 A?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "79",
+    "internalId": "q-1762721286838-0.4688793776626795",
+    "id": "q-ai-cat-1762721286838-7-0"
+  }
+];
+        const categories = [
+  {
+    "id": "ai-cat-1762721286838-0",
+    "title": "A. Habilidad: Diseño e Interpretación Experimental",
+    "description": "<p>Esta sección se enfoca en la capacidad de diseñar experimentos y de interpretar fenómenos ópticos cotidianos y astronómicos. Los conceptos clave incluyen:</p><ul><li><strong>Espejos Planos:</strong> La formación de imágenes virtuales, derechas y del mismo tamaño. La relación fundamental es que la distancia del objeto al espejo (\\(d_o\\)) es igual a la distancia de la imagen al espejo (\\(d_i\\)).</li><li><strong>Óptica Astronómica y Efecto Doppler:</strong> La luz de objetos que se alejan se corre al rojo (disminuye su frecuencia y aumenta su longitud de onda), mientras que la luz de objetos que se acercan se corre al azul. Esto permite determinar la velocidad de recesión de galaxias, un concepto central en la <strong>Ley de Hubble</strong> (\\(v = H_0 d\\)). Es crucial recordar que la velocidad de la luz en el vacío (\\(c\\)) es constante.</li><li><strong>Fenómenos Atmosféricos y Color:</strong> La dispersión de Rayleigh explica por qué el cielo es azul y los atardeceres son rojos. La atmósfera terrestre también refracta la luz, desviándola. El <strong>índice de refracción</strong> (\\(n\\)) del aire varía ligeramente con la longitud de onda (color) de la luz, afectando cómo se dispersa y refracta, lo que explica fenómenos como la 'Luna de sangre' durante un eclipse lunar.</li></ul>",
+    "summaryKey": "ai-cat-1762721286838-0",
+    "problem_ids": [
+      "q-ai-cat-1762721286838-0-0",
+      "q-ai-cat-1762721286838-0-1",
+      "q-ai-cat-1762721286838-0-2"
+    ]
+  },
+  {
+    "id": "ai-cat-1762721286838-1",
+    "title": "B. Habilidad: Aplicación de Principios y Conceptos",
+    "description": "<p>Esta sección evalúa la comprensión de los principios fundamentales de la óptica y su aplicación en situaciones específicas. Los temas centrales son:</p><ul><li><strong>Dispersión de la Luz y Prismas:</strong> Cuando la luz blanca atraviesa un prisma, se descompone en sus colores constituyentes (el arcoíris). Esto ocurre porque el <strong>índice de refracción</strong> (\\(n\\)) del material del prisma es ligeramente diferente para cada longitud de onda (o frecuencia) de la luz. La rapidez de la luz en un medio se relaciona con su índice de refracción mediante la fórmula \\(v = c/n\\), donde \\(c\\) es la velocidad de la luz en el vacío. Generalmente, la luz de mayor frecuencia (como el violeta) tiene un mayor índice de refracción y, por lo tanto, una menor rapidez en el medio, desviándose más.</li><li><strong>Formación de Imágenes en Espejos Cóncavos:</strong> Las reglas de formación de imágenes para espejos se idealizan a menudo para objetos puntuales. Cuando un <strong>objeto extenso</strong> se coloca en el foco de un espejo cóncavo (\\(d_o = f\\)), los rayos que emanan de sus puntos no convergen perfectamente para formar una imagen puntual, sino que forman una imagen muy grande y distorsionada \"en el infinito\" (\\(d_i = \\infty\\)). Esto es un resultado de la ecuación de los espejos: \\(\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}\\).</li></ul>",
+    "summaryKey": "ai-cat-1762721286838-1",
+    "problem_ids": [
+      "q-ai-cat-1762721286838-1-0",
+      "q-ai-cat-1762721286838-1-1"
+    ]
+  },
+  {
+    "id": "ai-cat-1762721286838-2",
+    "title": "C. Habilidad: Interpretación de Datos",
+    "description": "<p>Esta habilidad se centra en analizar datos experimentales para extraer conclusiones válidas en el ámbito de la óptica. Los puntos clave incluyen:</p><ul><li><strong>Espejos Parabólicos y Curvatura:</strong> La capacidad de un espejo (parabólico o esférico) para formar imágenes, así como las características de estas, dependen fundamentalmente de su <strong>distancia focal</strong> (\\(f\\)). La distancia focal está directamente relacionada con la <strong>curvatura</strong> del espejo (para espejos esféricos, \\(f = R/2\\), donde \\(R\\) es el radio de curvatura). Variaciones en la curvatura resultarán en diferencias en la formación de imágenes para la misma posición del objeto.</li><li><strong>Diseño Experimental:</strong> Al interpretar datos de un experimento, es crucial identificar las variables que se manipularon (variables independientes) y las que se midieron (variables dependientes). Las conclusiones deben estar directamente respaldadas por la evidencia presentada en los datos, evitando inferencias que no se puedan verificar con la información dada (como el tamaño o la orientación de la imagen si solo se registra su existencia).</li></ul>",
+    "summaryKey": "ai-cat-1762721286838-2",
+    "problem_ids": [
+      "q-ai-cat-1762721286838-2-0"
+    ]
+  },
+  {
+    "id": "ai-cat-1762721286838-3",
+    "title": "A. Habilidad: Aplicación de Principios y Resolución de Problemas",
+    "description": "<p>Esta sección se centra en la aplicación de las leyes de Newton y los principios de la estática y la dinámica para resolver problemas y analizar situaciones de movimiento o reposo. Los conceptos clave incluyen:</p><ul><li><strong>Leyes de Newton:</strong><ol><li><strong>Primera Ley (Inercia):</strong> Un objeto en reposo permanece en reposo y un objeto en movimiento con velocidad constante permanece en movimiento con velocidad constante, a menos que una fuerza neta actúe sobre él. Esto implica que si la velocidad es constante (o cero), la aceleración es \\(a=0\\) y la fuerza neta es \\(\\sum F = 0\\).</li><li><strong>Segunda Ley (\\(F_{\\text{neta}} = ma\\)):</strong> La aceleración de un objeto es directamente proporcional a la fuerza neta que actúa sobre él e inversamente proporcional a su masa. La dirección de la fuerza neta es la misma que la dirección de la aceleración.</li></ol></li><li><strong>Ley de Hooke:</strong> La fuerza restauradora de un resorte ideal es directamente proporcional a su elongación (\\(F_e = kx\\)), donde \\(k\\) es la constante elástica del resorte.</li><li><strong>Fuerzas en Planos Inclinados:</strong> El peso (\\(W = mg\\)) de un objeto en un plano inclinado se descompone en una componente paralela al plano (\\(mg\\sin\\theta\\)) y una perpendicular (\\(mg\\cos\\theta\\)).</li><li><strong>Fuerza de Roce:</strong><ul><li><strong>Roce Estático (\\(f_s\\)):</strong> Se opone al inicio del movimiento y su magnitud es variable, hasta un máximo de \\(f_{s,\\text{max}} = \\mu_s N\\), donde \\(\\mu_s\\) es el coeficiente de roce estático y \\(N\\) es la fuerza normal.</li></ul></li><li><strong>Sistemas de Bloques y Poleas:</strong> En sistemas conectados, la tensión en la cuerda (\\(T\\)) es una fuerza interna que transmite la acción entre los cuerpos. Para que un bloque acelere, la fuerza neta sobre él debe ser distinta de cero y en la dirección de la aceleración.</li></ul>",
+    "summaryKey": "ai-cat-1762721286838-3",
+    "problem_ids": [
+      "q-ai-cat-1762721286838-3-0",
+      "q-ai-cat-1762721286838-3-1",
+      "q-ai-cat-1762721286838-3-2"
+    ]
+  },
+  {
+    "id": "ai-cat-1762721286838-4",
+    "title": "B. Habilidad: Interpretación de Gráficos y Datos",
+    "description": "<p>Esta sección se enfoca en la capacidad de analizar gráficos que representan fuerzas y movimientos, aplicando las leyes de la mecánica. Los conceptos clave para esta habilidad son:</p><ul><li><strong>Fuerza de Roce Estático vs. Cinético:</strong> Es fundamental comprender que la fuerza de roce estático (\\(f_s\\)) se opone al inicio del movimiento y su valor se adapta a la fuerza aplicada hasta alcanzar un valor máximo (\\(f_{s,\\text{max}}\\)). Una vez que el objeto se mueve, actúa la fuerza de roce cinético (\\(f_k\\)), que es generalmente menor que \\(f_{s,\\text{max}}\\) y relativamente constante.</li><li><strong>Segunda Ley de Newton (\\(F_{\\text{neta}} = ma\\)):</strong> Es crucial para relacionar la fuerza neta con la aceleración. Si la fuerza neta y la aceleración son cero, el objeto está en reposo o con velocidad constante. Si hay una fuerza neta, habrá aceleración en la misma dirección. Si el objeto está frenando (desacelerando), la fuerza neta y la aceleración tienen dirección opuesta a la velocidad.</li><li><strong>Análisis por Tramos:</strong> Para gráficos complejos, es útil dividir el análisis en tramos de tiempo donde las condiciones o las fuerzas cambian, permitiendo una comprensión clara de la situación en cada fase del movimiento.</li></ul>",
+    "summaryKey": "ai-cat-1762721286838-4",
+    "problem_ids": [
+      "q-ai-cat-1762721286838-4-0"
+    ]
+  },
+  {
+    "id": "ai-cat-1762721286838-5",
+    "title": "A. Habilidad: Diseño Experimental",
+    "description": "<p>Esta sección evalúa la comprensión de los principios fundamentales de la geodinámica terrestre, específicamente el movimiento de las placas tectónicas, y cómo se puede diseñar un experimento para estudiarlo. Los puntos clave incluyen:</p><ul><li><strong>Placas Tectónicas y Límites:</strong> La Tierra está compuesta por varias placas tectónicas que se mueven constantemente. Los principales tipos de límites entre placas son:<ul><li><strong>Convergentes:</strong> Dos placas se mueven una hacia la otra, lo que puede resultar en subducción o colisión.</li><li><strong>Divergentes:</strong> Dos placas se separan, creando nueva corteza.</li><li><strong>Transformantes:</strong> Dos placas se deslizan lateralmente una respecto a la otra.</li></ul></li><li><strong>Medición del Movimiento Tectónico:</strong> El movimiento de las placas tectónicas es un proceso geológico muy lento, generalmente del orden de centímetros por año. Para detectar y medir estos movimientos, se requieren:<ul><li><strong>Observaciones a largo plazo:</strong> Periodos de medición de años o décadas para observar cambios significativos en la distancia.</li><li><strong>Mediciones relativas:</strong> Las estaciones de monitoreo deben estar ubicadas en diferentes placas para medir su movimiento relativo. Si las estaciones están en la misma placa, solo se detecta deformación interna.</li></ul></li></ul>",
+    "summaryKey": "ai-cat-1762721286838-5",
+    "problem_ids": [
+      "q-ai-cat-1762721286838-5-0"
+    ]
+  },
+  {
+    "id": "ai-cat-1762721286838-6",
+    "title": "A. Habilidad: Aplicación de Principios y Conceptos",
+    "description": "<p>Esta sección se enfoca en la comprensión de los principios fundamentales de la electricidad, el comportamiento de los circuitos y la función de los dispositivos eléctricos cotidianos. Los conceptos clave incluyen:</p><ul><li><strong>Potencia Eléctrica (\\(P\\)):</strong> Representa la tasa a la que la energía eléctrica se consume o se transforma. Para un voltaje constante (\\(V\\)), la potencia disipada por un circuito es \\(P = \\frac{V^2}{R_{eq}}\\), donde \\(R_{eq}) es la resistencia equivalente. Para maximizar la potencia en un circuito con fuente de voltaje constante, se debe minimizar la resistencia equivalente.</li><li><strong>Resistencia Equivalente:</strong><ul><li><strong>En serie:</strong> \\(R_{eq} = R_1 + R_2 + ...\\). La resistencia total aumenta.</li><li><strong>En paralelo:</strong> \\(\\frac{1}{R_{eq}} = \\frac{1}{R_1} + \\frac{1}{R_2} + ...\\). La resistencia total disminuye.</li></ul></li><li><strong>Energía y Potencia:</strong> La energía (\\(E\\)) necesaria para un proceso es fija (\\(E = Pt\\)). Si el tiempo (\\(t\\)) para realizar el proceso varía, es directamente debido a una diferencia en la potencia (\\(P\\)) del dispositivo.</li><li><strong>Transformadores Eléctricos:</strong> Son dispositivos que modifican el nivel de voltaje de la corriente alterna. Los transformadores reductores (\"step-down\") disminuyen el voltaje de entrada a un nivel más bajo, adecuado para muchos aparatos electrónicos. La potencia (\\(P=VI\\)) se conserva (idealmente).</li></ul>",
+    "summaryKey": "ai-cat-1762721286838-6",
+    "problem_ids": [
+      "q-ai-cat-1762721286838-6-0",
+      "q-ai-cat-1762721286838-6-1",
+      "q-ai-cat-1762721286838-6-2"
+    ]
+  },
+  {
+    "id": "ai-cat-1762721286838-7",
+    "title": "B. Habilidad: Interpretación de Gráficos",
+    "description": "<p>Esta sección se enfoca en la capacidad de interpretar gráficos relacionados con la electricidad y los circuitos, especialmente en contextos domésticos. Los puntos clave incluyen:</p><ul><li><strong>Circuitos Domiciliarios y Conexiones en Paralelo:</strong> En los hogares, los aparatos se conectan en paralelo, lo que significa que el voltaje es el mismo para todos y la corriente total que sale de la fuente es la suma de las corrientes individuales de cada aparato encendido.</li><li><strong>Interruptores Automáticos (Disyuntores):</strong> Son dispositivos de seguridad diseñados para proteger el circuito de sobrecargas. Si la corriente total que circula por el circuito excede un límite preestablecido (por ejemplo, 20 A), el interruptor se \"dispara\" (se abre), cortando el flujo de corriente y protegiendo los aparatos y el cableado.</li><li><strong>Gráficos de Intensidad de Corriente vs. Tiempo:</strong> Estos gráficos representan la evolución de la corriente en un circuito a lo largo del tiempo. Los cambios escalonados indican la conexión o desconexión de aparatos que consumen una corriente constante. Una caída abrupta a cero puede indicar la acción de un interruptor automático.</li></ul>",
+    "summaryKey": "ai-cat-1762721286838-7",
+    "problem_ids": [
+      "q-ai-cat-1762721286838-7-0"
+    ]
+  }
+];
+
+        const problemsById = {};
+        allProblemsData.forEach(p => { problemsById[p.id] = p; });
+        
+        let currentQuizProblems = [];
+        let currentCategory = null;
+        let completedCategories = JSON.parse(localStorage.getItem('completedQuizCategories')) || {};
+        let currentProblemIndex = 0;
+        let score = 0;
+        
+        const categorySelectionScreen = document.getElementById('category-selection-screen');
+        const categoryListEl = document.getElementById('category-list');
+        const overallProgressContainer = document.getElementById('overall-progress-container');
+        const overallScoreEl = document.getElementById('overall-score');
+        const showFinalResultsBtn = document.getElementById('show-final-results-btn');
+        const quizWrapperEl = document.getElementById('quiz-wrapper');
+        const summaryContainerEl = document.getElementById('summary-container');
+        const summaryContinueBtn = document.getElementById('summary-continue-btn');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const headerEl = document.getElementById('problem-header');
+        const questionEl = document.getElementById('question-container');
+        const graphEl = document.getElementById('graph-container');
+        const optionsEl = document.getElementById('options-container');
+        const hintsEl = document.getElementById('hints-container');
+        const feedbackEl = document.getElementById('feedback-container');
+        const nextButton = document.getElementById('next-button');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreCounterEl = document.getElementById('score-counter');
+        const finalScreenEl = document.getElementById('final-screen');
+        const backToMenuBtn = document.getElementById('back-to-menu-btn');
+
+        function renderCategoryScreen() {
+            categoryListEl.innerHTML = '';
+            let totalCompleted = 0;
+            let totalPossibleScore = 0;
+            let totalUserScore = 0;
+
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.dataset.categoryId = cat.id;
+                
+                const catProgress = completedCategories[cat.id];
+                let progressHTML = '';
+                if(catProgress) {
+                    li.classList.add('completed');
+                    if (catProgress.total > 0) {
+                        progressHTML = `<div class="progress-info">Completado: ${catProgress.score}/${catProgress.total}</div>`;
+                    }
+                    totalCompleted++;
+                    totalUserScore += catProgress.score;
+                    totalPossibleScore += cat.problem_ids.length;
+                }
+
+                li.innerHTML = `<h3>${cat.title}</h3><p>${cat.description.replace(/<[^>]*>?/gm, '').substring(0, 100)}...</p>${progressHTML}`;
+                li.onclick = () => {
+                    if (!li.classList.contains('completed')) {
+                        startCategory(cat.id);
+                    }
+                };
+                categoryListEl.appendChild(li);
+            });
+
+            if (Object.keys(completedCategories).length > 0) {
+                overallProgressContainer.classList.remove('hidden');
+                overallScoreEl.textContent = `Puntaje total: ${totalUserScore} de ${totalPossibleScore} correctas. Secciones completadas: ${totalCompleted} de ${categories.length}.`;
+            } else {
+                 overallProgressContainer.classList.add('hidden');
+            }
+
+            if (totalCompleted === categories.length && categories.length > 0) {
+                showFinalResultsBtn.classList.remove('hidden');
+            } else {
+                showFinalResultsBtn.classList.add('hidden');
+            }
+
+            quizWrapperEl.classList.add('hidden');
+            categorySelectionScreen.classList.remove('hidden');
+        }
+
+        function startCategory(categoryId) {
+            currentCategory = categories.find(c => c.id === categoryId);
+            if (!currentCategory) return;
+            
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            currentQuizProblems = currentCategory.problem_ids.map(id => problemsById[id]);
+            currentProblemIndex = 0;
+            score = 0;
+            
+            showSummary(currentCategory.id);
+        }
+
+        function showSummary(summaryKey) {
+            const summary = summaries[summaryKey];
+            if (!summary) {
+                 summaryContinueBtn.onclick(); return;
+            }
+            
+            const summaryTitleEl = document.getElementById('summary-title');
+            const keyConceptsEl = document.getElementById('summary-key-concepts');
+            const tipsListEl = document.getElementById('summary-tips-list');
+    
+            summaryTitleEl.textContent = `Preparación para: ${summary.title}`;
+            keyConceptsEl.innerHTML = summary.key_concepts_html;
+            
+            tipsListEl.innerHTML = '';
+            summary.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsListEl.appendChild(li);
+            });
+            
+            renderMath();
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.add('hidden');
+            summaryContainerEl.classList.remove('hidden');
+        }
+
+        summaryContinueBtn.onclick = () => {
+            summaryContainerEl.classList.add('hidden');
+            if (currentQuizProblems && currentQuizProblems.length > 0) {
+                quizContainerEl.classList.remove('hidden');
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function renderProblem(index) {
+            optionsEl.innerHTML = '';
+            hintsEl.innerHTML = '';
+            feedbackEl.style.display = 'none';
+            nextButton.classList.remove('visible');
+            graphEl.innerHTML = '';
+            optionsEl.className = '';
+
+            const problem = currentQuizProblems[index];
+            if (!problem) {
+                console.error("Could not find problem for index:", index, "in category:", currentCategory.title);
+                questionEl.innerHTML = "Error: No se pudo cargar la pregunta. Verifique que los datos sean correctos.";
+                return;
+            }
+
+            headerEl.textContent = `Pregunta ${index + 1} de ${currentQuizProblems.length}`;
+            questionEl.innerHTML = problem.text;
+            progressBar.style.width = `${((index) / currentQuizProblems.length) * 100}%`;
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            
+            if (problem.diagram) {
+                graphEl.style.display = 'block';
+                graphEl.innerHTML = renderDiagram(problem.diagram);
+            } else {
+                graphEl.style.display = 'none';
+            }
+            
+            const optionsHaveDiagrams = problem.options.some(opt => opt.diagram);
+
+            if (optionsHaveDiagrams) {
+                 optionsEl.className = 'options-grid-with-graphs';
+                 problem.options.forEach((opt, i) => createOptionBlock(opt, i));
+            } else {
+                 problem.options.forEach((opt, i) => createOptionButton(opt, i));
+            }
+
+            if (problem.hints && problem.hints.length > 0) {
+                problem.hints.forEach((hint, i) => {
+                    const button = document.createElement('button');
+                    button.className = 'hint-button';
+                    button.textContent = `💡 Revelar Pista ${i + 1}`;
+                    button.dataset.hintIndex = i;
+                    if (i > 0) {
+                        button.disabled = true;
+                    }
+                    button.onclick = (e) => {
+                        const clickedButton = e.currentTarget;
+                        const hintContent = document.createElement('div');
+                        hintContent.className = 'hint-content';
+                        hintContent.innerHTML = hint;
+                        clickedButton.replaceWith(hintContent);
+                        
+                        const nextHintButton = hintsEl.querySelector('.hint-button');
+                        if (nextHintButton) {
+                            nextHintButton.disabled = false;
+                        }
+                        renderMath();
+                    };
+                    hintsEl.appendChild(button);
+                });
+            }
+
+            renderMath();
+        }
+        
+        function createOptionButton(option, index) {
+            const button = document.createElement('button');
+            button.className = 'option-button';
+            button.dataset.index = index;
+            button.innerHTML = `<span class="label">${String.fromCharCode(65 + index)})</span> <span class="value">${option.text || ''}</span>`;
+            button.onclick = handleOptionClick;
+            optionsEl.appendChild(button);
+        }
+        
+        function createOptionBlock(option, index) {
+            const optionBlock = document.createElement('div');
+            optionBlock.className = 'option-block-graph';
+            optionBlock.dataset.index = index;
+            optionBlock.onclick = handleOptionClick;
+            let diagramHTML = option.diagram ? `<div class="option-graph-canvas-container">${renderDiagram(option.diagram)}</div>` : '';
+            optionBlock.innerHTML = `<div class="label">${String.fromCharCode(65 + index)}) ${option.text || ''}</div> ${diagramHTML}`;
+            optionsEl.appendChild(optionBlock);
+        }
+
+        function handleOptionClick(event) {
+            const problem = currentQuizProblems[currentProblemIndex];
+            const selectedIndex = parseInt(event.currentTarget.dataset.index, 10);
+            const correctIndex = problem.correct;
+            
+            const correctButton = document.querySelector(`[data-index="${correctIndex}"]`);
+            if (correctButton) correctButton.classList.add('correct');
+            
+            let isAnswerCorrect = false;
+            const selectedButton = event.currentTarget;
+            if (selectedIndex === correctIndex) {
+                score++;
+                isAnswerCorrect = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+            }
+            
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            document.querySelectorAll('.option-button, .option-block-graph').forEach(btn => { btn.classList.add('disabled'); btn.onclick = null; });
+            progressBar.style.width = `${((currentProblemIndex + 1) / currentQuizProblems.length) * 100}%`;
+            
+            feedbackEl.className = isAnswerCorrect ? 'feedback-container correct' : 'feedback-container incorrect';
+            const feedbackTitle = isAnswerCorrect ? `<div id="feedback-title">${icons.check} Correcto</div>` : `<div id="feedback-title">${icons.x} Incorrecto</div>`;
+            feedbackEl.innerHTML = `${feedbackTitle}${problem.explanation}`;
+            
+            renderMath();
+            feedbackEl.style.display = 'block';
+            if (currentProblemIndex < currentQuizProblems.length - 1) { nextButton.textContent = 'Siguiente →'; } 
+            else { nextButton.textContent = 'Finalizar Sección'; }
+            nextButton.classList.add('visible');
+        }
+
+        nextButton.onclick = () => {
+            currentProblemIndex++;
+            if (currentProblemIndex < currentQuizProblems.length) {
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function endOfCategory() {
+            completedCategories[currentCategory.id] = {
+                score: score,
+                total: currentQuizProblems.length
+            };
+            localStorage.setItem('completedQuizCategories', JSON.stringify(completedCategories));
+            
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            const percentage = currentQuizProblems.length > 0 ? Math.round((score / currentQuizProblems.length) * 100) : 100;
+            document.getElementById('final-title').textContent = `Sección Completada: ${currentCategory.title}`;
+            document.getElementById('final-message').textContent = currentQuizProblems.length > 0 ? `¡Gran trabajo! Has completado esta sección.` : `¡Concepto explorado! Ahora puedes continuar con la siguiente sección.`;
+            document.getElementById('final-score').textContent = currentQuizProblems.length > 0 ? `${score} / ${currentQuizProblems.length}` : '✔';
+            const finalPercentageEl = document.getElementById('final-percentage');
+            if (currentQuizProblems.length > 0) {
+                finalPercentageEl.textContent = `(${percentage}%)`;
+                finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            } else {
+                finalPercentageEl.textContent = '';
+            }
+            backToMenuBtn.textContent = 'Volver al Menú';
+            backToMenuBtn.onclick = () => {
+                finalScreenEl.classList.add('hidden');
+                renderCategoryScreen();
+            };
+        }
+        
+        showFinalResultsBtn.onclick = () => {
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            summaryContainerEl.classList.add('hidden');
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            let totalScore = 0;
+            let totalProblems = 0;
+            Object.values(completedCategories).forEach(cat => {
+                totalScore += cat.score;
+                if (cat.total > 0) {
+                    totalProblems += cat.total;
+                }
+            });
+
+            const percentage = totalProblems > 0 ? Math.round((totalScore / totalProblems) * 100) : 0;
+            document.getElementById('final-title').textContent = '¡Resumen Final del Desafío!';
+            document.getElementById('final-message').textContent = '¡Felicidades! Has completado todos los temas. Este es tu rendimiento general.';
+            document.getElementById('final-score').textContent = `${totalScore} / ${totalProblems}`;
+            const finalPercentageEl = document.getElementById('final-percentage');
+            finalPercentageEl.textContent = `(${percentage}%)`;
+            finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            
+            backToMenuBtn.textContent = 'Reiniciar Desafío';
+            backToMenuBtn.onclick = () => {
+                localStorage.removeItem('completedQuizCategories');
+                window.location.reload();
+            };
+        };
+        
+        renderCategoryScreen();
+        renderMath();
+    });
+    </script>
+</body>
+</html>
+  
